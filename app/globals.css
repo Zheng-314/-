@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-warm-50: #fff8f0;
+  --color-warm-100: #ffecd6;
+  --color-warm-200: #ffd4a8;
+  --color-warm-300: #ffb870;
+  --color-warm-400: #ff9240;
+  --color-warm-500: #f97316;
+  --color-warm-600: #ea6c0a;
+  --color-warm-700: #c2570a;
+  --color-capsule-bg: #1a0a2e;
+  --color-capsule-gold: #f5c842;
+  --color-capsule-blush: #ffb3c6;
+  --color-capsule-cream: #fdf6e3;
+  --font-handwritten: 'ZCOOL XiaoWei', serif;
+  --font-body: 'Noto Sans SC', sans-serif;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-reveal: reveal 1.2s ease-out forwards;
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes reveal {
+  0% { opacity: 0; transform: scale(0.85) translateY(30px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes lanternRise {
+  0% { transform: translateY(0) rotate(-3deg); opacity: 0.8; }
+  50% { transform: translateY(-30px) rotate(3deg); opacity: 1; }
+  100% { transform: translateY(0) rotate(-3deg); opacity: 0.8; }
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-handwritten {
+  font-family: var(--font-handwritten);
+}
+
+.animate-float {
+  animation: var(--animate-float);
+}
+
+.animate-reveal {
+  animation: var(--animate-reveal);
+}
+
+.animate-twinkle {
+  animation: var(--animate-twinkle);
+}
+
+.animate-lantern {
+  animation: lanternRise 5s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 200, 66, 0.3);
+  border-radius: 2px;
 }
